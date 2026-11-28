@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import {
-  FaArrowRight, FaArrowUp, FaArrowUpRightFromSquare, FaCalendarDay, FaChartSimple, FaCircleCheck, FaClock, FaClockRotateLeft,
+  FaArrowUp, FaArrowUpRightFromSquare, FaCalendarDay, FaChartSimple, FaCircleCheck, FaClock, FaClockRotateLeft,
   FaCommentDots, FaFileLines, FaListCheck, FaPenToSquare, FaPlus, FaWandMagicSparkles, FaWrench
 } from 'react-icons/fa6';
 import { askAiApi, createTaskApi, getAiToolsApi, updateTaskStatusApi } from '../../api';
@@ -276,17 +276,19 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
         <span className="ai-symbol"><FaWandMagicSparkles aria-hidden="true" /></span>
         <div className="ai-title">
           <h2>EmployeeMS AI</h2>
-          <p>Plan work, prepare task changes, and generate reports.</p>
         </div>
         <div className="ai-header-actions">
           {mode !== 'reports' && (
-            <button type="button" className="ai-quiet" aria-expanded={toolsOpen} aria-controls="ai-tools"
-              onClick={() => setToolsOpen(open => !open)}><FaWrench aria-hidden="true" /> Tools</button>
+            <button type="button" className="ai-quiet ai-toolbar-icon" aria-label="Tools" title="Tools"
+              aria-expanded={toolsOpen} aria-controls="ai-tools" onClick={() => setToolsOpen(open => !open)}>
+              <FaWrench aria-hidden="true" /> <span>Tools</span>
+            </button>
           )}
-          <button type="button" className="ai-quiet" aria-haspopup="dialog" disabled={busy} onClick={() => setHistoryOpen(true)}>
-            <FaClockRotateLeft aria-hidden="true" /> History
+          <button type="button" className="ai-quiet ai-toolbar-icon" aria-label="History" title="History"
+            aria-haspopup="dialog" disabled={busy} onClick={() => setHistoryOpen(true)}>
+            <FaClockRotateLeft aria-hidden="true" /> <span>History</span>
           </button>
-          <button type="button" className="ai-quiet" disabled={busy} onClick={resetChat}>
+          <button type="button" className="ai-quiet ai-new-chat" disabled={busy} onClick={resetChat}>
             <FaPlus aria-hidden="true" /> New chat
           </button>
         </div>
@@ -301,12 +303,12 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
             <button type="button" disabled={busy} aria-pressed={mode === 'chat'} onClick={() => switchMode('chat')}>
               <FaCommentDots aria-hidden="true" /> AI chat
             </button>
-            <button type="button" disabled={busy} aria-pressed={mode === 'summary'} onClick={() => switchMode('summary')}>
-              <FaChartSimple aria-hidden="true" /> Task summaries
+            <button type="button" aria-label="Task summaries" disabled={busy} aria-pressed={mode === 'summary'} onClick={() => switchMode('summary')}>
+              <FaChartSimple aria-hidden="true" /> <span>Summaries</span>
             </button>
-            <button type="button" disabled={busy} aria-pressed={mode === 'reports'} aria-controls="ai-reports-panel"
+            <button type="button" aria-label="AI reports" disabled={busy} aria-pressed={mode === 'reports'} aria-controls="ai-reports-panel"
               onClick={() => switchMode('reports')}>
-              <FaFileLines aria-hidden="true" /> AI reports
+              <FaFileLines aria-hidden="true" /> <span>Reports</span>
             </button>
           </div>
 
@@ -318,8 +320,8 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
                   <div className="ai-welcome">
                     <div className="ai-welcome-hero">
                       <span className="ai-welcome-mark"><FaWandMagicSparkles aria-hidden="true" /></span>
-                      <h3>What’s on your agenda?</h3>
-                      <p>Check deadlines, create a report, or draft a task change.</p>
+                      <h3>What needs your attention?</h3>
+                      <p>Get a briefing, investigate a deadline, or prepare a handoff.</p>
                     </div>
                     <div className="ai-starters">
                       {starters.map(({ title, text, question: prompt, icon: Icon }) => (
@@ -329,7 +331,6 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
                         }}>
                           <span className="ai-starter-icon"><Icon aria-hidden="true" /></span>
                           <span className="ai-starter-copy"><strong>{title}</strong><span>{text}</span></span>
-                          <FaArrowRight className="ai-starter-arrow" aria-hidden="true" />
                         </button>
                       ))}
                     </div>
@@ -339,7 +340,8 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
                   <article key={turn.id} className={turn.report ? 'ai-turn ai-turn--report' : turn.handoff ? 'ai-turn ai-turn--handoff' : 'ai-turn'}>
                     <p className="ai-user"><span className="sr-only">You: </span>{turn.question}</p>
                     <div className="ai-reply">
-                      <p className="ai-reply-by">{turn.workspaceBrief || turn.handoff ? 'Verified workspace data' : 'EmployeeMS AI'}</p>
+                      <p className="ai-reply-by"><FaWandMagicSparkles aria-hidden="true" />
+                        {turn.workspaceBrief || turn.handoff ? 'Verified workspace data' : 'EmployeeMS AI'}</p>
                       <p className="ai-text">{turn.answer}</p>
                       {turn.report && <ReportResult report={turn.report} inChat />}
                       {turn.references?.length > 0 && (
@@ -371,43 +373,45 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
                 )}
               </div>
               <div className="ai-composer">
-                {selectedTask && <div className="ai-context-task">
-                  <span>Source task <strong>{selectedTask.title}</strong></span>
-                  <button type="button" disabled={busy} onClick={() => {
-                    setSelectedTask(null);
-                    if (question === 'Draft a handoff for this task.') setQuestion('');
-                  }}>Remove task</button>
-                </div>}
-                {error && (
-                  <div className="ai-error ai-request-error">
-                    <p role="alert">{error}</p>
-                    {!busy && question.trim() && <button type="button" className="ai-quiet" onClick={() => sendQuestion(question)}>Retry</button>}
+                <div className="ai-composer-inner">
+                  {selectedTask && <div className="ai-context-task">
+                    <span>Source task <strong>{selectedTask.title}</strong></span>
+                    <button type="button" disabled={busy} onClick={() => {
+                      setSelectedTask(null);
+                      if (question === 'Draft a handoff for this task.') setQuestion('');
+                    }}>Remove task</button>
+                  </div>}
+                  {error && (
+                    <div className="ai-error ai-request-error">
+                      <p role="alert">{error}</p>
+                      {!busy && question.trim() && <button type="button" className="ai-quiet" onClick={() => sendQuestion(question)}>Retry</button>}
+                    </div>
+                  )}
+                  <form className="ai-form" onSubmit={event => { event.preventDefault(); sendQuestion(question); }}>
+                    <textarea ref={input} rows={2} aria-label="Ask about tasks" aria-describedby="ai-context-note"
+                      value={question} maxLength={500} readOnly={busy} onChange={event => {
+                        setQuestion(event.target.value);
+                        setError('');
+                      }}
+                      onKeyDown={event => {
+                        if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                          event.preventDefault();
+                          sendQuestion(question);
+                        }
+                      }}
+                      placeholder={turns.length ? 'Ask a follow-up…' : 'Ask about your work…'} />
+                    <button type="submit" disabled={busy || !question.trim()} className="workspace-action ai-send">
+                      <FaArrowUp aria-hidden="true" /> {pending ? 'Thinking…' : 'Ask AI'}
+                    </button>
+                  </form>
+                  <div className="ai-composer-meta">
+                    <p id="ai-context-note" className="ai-note">
+                      {settings.aiEnabled ? 'AI requests may send relevant task details and recent messages to your workspace’s provider.' : 'External AI is disabled. Task summaries and report figures are available.'}
+                      {settings.aiEnabled && enabledTools.includes('create_task') && ' Task drafts may share eligible assignee names.'}
+                      {' Changes require your approval.'}
+                    </p>
+                    <span className="ai-keyboard-hint"><kbd>Enter</kbd> to send</span>
                   </div>
-                )}
-                <form className="ai-form" onSubmit={event => { event.preventDefault(); sendQuestion(question); }}>
-                  <textarea ref={input} rows={2} aria-label="Ask about tasks" aria-describedby="ai-context-note"
-                    value={question} maxLength={500} readOnly={busy} onChange={event => {
-                      setQuestion(event.target.value);
-                      setError('');
-                    }}
-                    onKeyDown={event => {
-                      if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                        event.preventDefault();
-                        sendQuestion(question);
-                      }
-                    }}
-                    placeholder={turns.length ? 'Ask a follow-up…' : 'Message your workspace assistant…'} />
-                  <button type="submit" disabled={busy || !question.trim()} className="workspace-action ai-send">
-                    <FaArrowUp aria-hidden="true" /> {pending ? 'Thinking…' : 'Ask AI'}
-                  </button>
-                </form>
-                <div className="ai-composer-meta">
-                  <p id="ai-context-note" className="ai-note">
-                    {settings.aiEnabled ? 'AI requests may send relevant task details and recent messages to your workspace’s provider.' : 'External AI is disabled. Task summaries and report figures are available.'}
-                    {settings.aiEnabled && enabledTools.includes('create_task') && ' Task drafts may share eligible assignee names.'}
-                    {' Changes require your approval.'}
-                  </p>
-                  <span className="ai-keyboard-hint"><kbd>Enter</kbd> to send</span>
                 </div>
               </div>
             </>
@@ -468,7 +472,7 @@ export default function AIAssistant({ onOpenTask, draftRequest }) {
                   </label>
                   <p className="ai-note">{tool.description}</p>
                   <button type="button" className="ai-tool-example" aria-label={`Try ${tool.label}`}
-                    disabled={busy} onClick={() => applyExample(tool)}>Try example <FaArrowRight aria-hidden="true" /></button>
+                    disabled={busy} onClick={() => applyExample(tool)}>Try example</button>
                 </li>
               );
             })}

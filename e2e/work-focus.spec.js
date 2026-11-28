@@ -211,7 +211,11 @@ test('Work Focus and AI approvals keep task actions scoped on a phone', async ({
   await employeeNavigation.getByRole('button', { name: 'AI', exact: true }).click();
   const assistant = page.getByRole('region', { name: 'AI workspace assistant' });
   await expect(workFocus).toHaveCount(0);
+  await expect(assistant.getByRole('heading', { name: 'What needs your attention?' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const aiAudit = await new AxeBuilder({ page }).include('.ai-panel')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(aiAudit.violations).toEqual([]);
   await assistant.getByRole('button', { name: 'Task summaries' }).click();
   await assistant.getByRole('button', { name: 'Which tasks are overdue?' }).click();
   await expect(assistant.getByRole('status')).toContainText('Workspace summary');
