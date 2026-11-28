@@ -48,22 +48,28 @@
     --ui-focus: #187652;
     --ui-danger: #962f26;
     --ui-danger-bg: #fbe9e3;
+    --ui-control: #f7f9f7;
+    --ui-raised: #fff;
+    --ui-strong-line: #83988a;
   }
 
   html.dark {
     color-scheme: dark;
-    --ui-canvas: #101a16;
-    --ui-surface: #192823;
-    --ui-ink: #eff7ef;
-    --ui-muted: #b7cbbf;
-    --ui-line: #3b5146;
-    --ui-wash: #243b30;
-    --ui-accent: #a6e4c4;
-    --ui-accent-hover: #c2f1d5;
-    --ui-on-accent: #14261e;
-    --ui-focus: #a6e4c4;
+    --ui-canvas: #101413;
+    --ui-surface: #191e1c;
+    --ui-ink: #f0f4f1;
+    --ui-muted: #b4c0b8;
+    --ui-line: #343e38;
+    --ui-wash: #25332c;
+    --ui-accent: #a6e5c3;
+    --ui-accent-hover: #c8f2db;
+    --ui-on-accent: #142820;
+    --ui-focus: #a6e5c3;
     --ui-danger: #ffc4b6;
     --ui-danger-bg: #492a28;
+    --ui-control: #131916;
+    --ui-raised: #222924;
+    --ui-strong-line: #64786b;
   }
 
   html, body, #root {
@@ -137,13 +143,15 @@
   html.dark :is(.hover\:bg-indigo-50, .hover\:bg-slate-50, .hover\:bg-slate-100):hover { background-color: var(--ui-wash); }
   html.dark :is(.hover\:bg-rose-50, .hover\:bg-rose-100):hover { background-color: var(--ui-danger-bg); }
 
-  html.dark input,
+  html.dark input:not([type="checkbox"], [type="radio"], [type="range"]),
   html.dark select,
   html.dark textarea {
-    background-color: var(--ui-canvas) !important;
+    background-color: var(--ui-control) !important;
     border-color: var(--ui-line) !important;
     color: var(--ui-ink) !important;
   }
+
+  html.dark input:is([type="checkbox"], [type="radio"]) { accent-color: var(--ui-accent); }
 
   html.dark .rounded-2xl.border.border-slate-200\/90 {
     background-color: var(--ui-surface) !important;

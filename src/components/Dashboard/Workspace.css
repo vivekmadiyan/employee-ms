@@ -128,7 +128,7 @@
 
 .workspace-navgroup button svg { flex: 0 0 1rem; height: 1rem; }
 .workspace-nav-more, .workspace-short-label { display: none; }
-.workspace-navgroup button:hover { color: var(--desk-accent); background: var(--desk-wash); }
+.workspace-navgroup button:hover { color: var(--desk-ink); background: color-mix(in srgb, var(--desk-wash) 42%, transparent); }
 .workspace-navgroup button[aria-current="page"] {
   background: var(--desk-wash);
   color: var(--desk-accent);

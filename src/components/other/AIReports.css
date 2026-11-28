@@ -18,7 +18,7 @@
   padding: clamp(.85rem, 2vw, 1.4rem);
   border: 1px solid var(--ai-line);
   border-radius: .95rem;
-  background: radial-gradient(ellipse at 96% 0%, var(--ai-tint), transparent 65%), var(--ai-rail);
+  background: var(--ai-rail);
 }
 
 .ai-report-emblem {
@@ -54,7 +54,7 @@
   min-width: 0;
   min-height: 44px;
   padding: .48rem .63rem;
-  border: 1px solid var(--ai-line);
+  border: 1px solid var(--ui-strong-line);
   border-radius: .62rem;
   color: var(--desk-ink);
   background: var(--ai-paper);
@@ -62,7 +62,7 @@
 }
 html.dark .ai-report-controls :is(input, select) {
   color-scheme: dark;
-  border-color: var(--ai-line) !important;
+  border-color: var(--ui-strong-line) !important;
   color: var(--desk-ink) !important;
   background: var(--ai-paper) !important;
 }

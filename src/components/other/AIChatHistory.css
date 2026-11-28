@@ -43,5 +43,4 @@
 .ai-history-open time { margin-top: .2rem; color: var(--desk-muted); font-size: .72rem; }
 .ai-history-confirm { padding: .6rem .7rem; border-top: 1px solid var(--ai-line); font-size: .8rem; }
 .ai-history-confirm > div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
-.ai-history-delete { color: #a02933; }
-html.dark .ai-history-delete { color: #ffc1c5; }
+.ai-history-delete { color: var(--ui-danger); }
