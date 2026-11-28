@@ -536,6 +536,9 @@ test('Work Focus and AI approvals keep task actions scoped on a phone', async ({
   await expect(page.getByText('Admin follow-up', { exact: true })).toBeVisible();
   await expect(page.getByText('A later handoff with the same title', { exact: true })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const taskContrast = await new AxeBuilder({ page }).include('.task-hub-table')
+    .withRules(['color-contrast']).analyze();
+  expect(taskContrast.violations).toEqual([]);
   await page.getByRole('button', { name: 'Show all tasks' }).click();
   await expect(page.getByText('A later handoff with the same title', { exact: true })).toBeVisible();
 

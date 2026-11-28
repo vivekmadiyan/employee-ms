@@ -242,11 +242,12 @@ export default function TaskReports() {
             
             <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
               <div className="border-b border-slate-100 p-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Team Workload Distribution</h3>
+                <h3 id="task-report-workload-heading" className="text-xs font-bold uppercase tracking-wider text-slate-700">Team Workload Distribution</h3>
                 <p className="mt-0.5 text-[11px] text-slate-400">Assigned task distribution during this period.</p>
               </div>
               {report.assigneeBreakdown.length ? (
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto focus-visible:-outline-offset-2" role="region"
+                  aria-labelledby="task-report-workload-heading" tabIndex={0}>
                   <table className="w-full min-w-[440px] text-left text-xs">
                     <thead className="bg-slate-50/70 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
                       <tr>

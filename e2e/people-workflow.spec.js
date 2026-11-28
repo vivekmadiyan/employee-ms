@@ -255,7 +255,19 @@ test('registration, manager reporting, leave approval, and auth accessibility', 
   await page.getByRole('button', { name: 'Save template' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Onboarding template created.' })).toBeVisible();
   await expect(page.getByLabel('Onboarding template')).toHaveValue(/^\d+$/);
-  await page.getByRole('button', { name: 'Create onboarding checklist for E2E Teammate' }).click();
+  await expect(page.getByLabel('Hire Date (optional)')).toBeVisible();
+  await expect(page.getByLabel('Reports To (optional)')).toBeVisible();
+  await expect(page.getByLabel('Employment Type')).toBeVisible();
+  const desktopSize = page.viewportSize();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  const peopleAccessibility = await new AxeBuilder({ page }).include('.workspace-main')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(peopleAccessibility.violations).toEqual([]);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await page.setViewportSize(desktopSize);
+  await page.getByRole('button', { name: 'Onboard E2E Teammate' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Created 2 onboarding tasks for E2E Teammate.' })).toBeVisible();
   const onboardedEmployees = await page.request.get(`${apiUrl}/employees`, {
     headers: { Authorization: `Bearer ${adminSetup.token}` }
@@ -402,4 +414,11 @@ test('registration, manager reporting, leave approval, and auth accessibility', 
   for await (const chunk of csvStream) workforceCsv += chunk.toString();
   expect(workforceCsv).toContain('"Total employees","2"');
   expect(workforceCsv).toContain('"Offboarding plans","Status","Count"');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const workload = page.getByRole('region', { name: 'Team Workload Distribution' });
+  await expect(workload).toBeVisible();
+  await workload.focus();
+  await expect(workload).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => workload.evaluate(region => region.scrollLeft)).toBeGreaterThan(0);
 });
