@@ -220,7 +220,8 @@ html.dark .ai-panel .ai-form textarea { background: transparent !important; bord
 @media (max-width: 560px) {
   .ai-panel { border-radius: .95rem; }
   .ai-panel-header { flex-wrap: wrap; gap: .5rem; padding: .55rem .68rem; }
-  .ai-symbol { width: 2.1rem; }
+  .ai-symbol { display: none; }
+  .ai-title h2 { white-space: nowrap; }
   .ai-header-actions { gap: .25rem; }
   .ai-header-actions .ai-quiet { min-height: 40px; padding: .3rem .45rem; }
   .ai-header-actions .ai-toolbar-icon { width: 40px; padding-inline: .25rem; }
@@ -243,7 +244,6 @@ html.dark .ai-panel .ai-form textarea { background: transparent !important; bord
 }
 @media (max-width: 385px) {
   .ai-panel-header { column-gap: .35rem; }
-  .ai-symbol { width: 1.85rem; }
   .ai-title h2 { font-size: .9rem; }
   .ai-header-actions .ai-quiet { padding-inline: .32rem; font-size: .73rem; }
   .ai-header-actions .ai-new-chat svg { display: none; }
