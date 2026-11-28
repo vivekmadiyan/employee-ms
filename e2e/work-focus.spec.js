@@ -99,6 +99,18 @@ test('opens an emailed task link and confirms one AI handoff with external AI of
   expect(employeeReply.handoffDraft).toBeUndefined();
   await assistant.getByRole('button', { name: 'Open follow-up task' }).click();
   await expect(page.getByRole('row').filter({ hasText: followUp.taskTitle })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await page.getByText('More', { exact: true }).click();
+  await page.getByRole('button', { name: 'Audit Trail', exact: true }).click();
+  const auditTrail = page.getByRole('region', { name: 'Security & Workspace Audit Trail' });
+  await expect(auditTrail.getByText(/^Created task/).first()).toBeVisible();
+  await auditTrail.getByLabel('Filter by action category').selectOption('task.');
+  await expect(auditTrail.getByText('2 events matching filters')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const auditScan = await new AxeBuilder({ page }).include('.audit-trail')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(auditScan.violations).toEqual([]);
 });
 
 test('Work Focus and AI approvals keep task actions scoped on a phone', async ({ page }) => {
