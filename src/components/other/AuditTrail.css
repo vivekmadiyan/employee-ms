@@ -99,5 +99,6 @@ html.dark .audit-filters :is(input, select) { border-color: var(--ui-strong-line
     --audit-accent: #165a45;
     background: #fff !important;
     color-scheme: light;
+    transition: none;
   }
 }

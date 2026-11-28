@@ -111,6 +111,11 @@ test('opens an emailed task link and confirms one AI handoff with external AI of
   const auditScan = await new AxeBuilder({ page }).include('.audit-trail')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(auditScan.violations).toEqual([]);
+  await page.evaluate(() => { window.print = () => {}; });
+  await auditTrail.getByRole('button', { name: 'Export PDF' }).click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(auditTrail).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(auditTrail.getByLabel('Search audit events')).toBeHidden();
 });
 
 test('Work Focus and AI approvals keep task actions scoped on a phone', async ({ page }) => {
