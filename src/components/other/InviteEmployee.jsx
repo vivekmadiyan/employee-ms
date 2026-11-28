@@ -1,9 +1,10 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useId, useState } from 'react';
 import { FaArrowRight, FaCheck, FaCopy, FaEnvelope, FaUserPlus } from 'react-icons/fa6';
 import { createInvitationApi } from '../../api';
 import { AuthContext } from '../../context/AuthProvider';
 
 export default function InviteEmployee() {
+  const inviteId = useId();
   const emptyForm = () => ({
     firstName: '',
     email: '',
@@ -191,8 +192,9 @@ export default function InviteEmployee() {
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">Reports To <span className="font-normal text-slate-400">(optional)</span></label>
+          <label htmlFor={`${inviteId}-manager`} className="block text-xs font-bold text-slate-700 mb-1">Reports To <span className="font-normal text-slate-400">(optional)</span></label>
           <select
+            id={`${inviteId}-manager`}
             name="managerId"
             value={form.managerId}
             onChange={update}
@@ -219,8 +221,9 @@ export default function InviteEmployee() {
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">Employment Type</label>
+          <label htmlFor={`${inviteId}-employment`} className="block text-xs font-bold text-slate-700 mb-1">Employment Type</label>
           <select
+            id={`${inviteId}-employment`}
             name="employmentType"
             value={form.employmentType}
             onChange={update}
@@ -236,8 +239,9 @@ export default function InviteEmployee() {
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">Hire Date <span className="font-normal text-slate-400">(optional)</span></label>
+          <label htmlFor={`${inviteId}-hire-date`} className="block text-xs font-bold text-slate-700 mb-1">Hire Date <span className="font-normal text-slate-400">(optional)</span></label>
           <input
+            id={`${inviteId}-hire-date`}
             name="hireDate"
             type="date"
             value={form.hireDate}

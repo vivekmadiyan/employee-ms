@@ -1,3 +1,7 @@
+.task-hub-row--archived { background: var(--ui-control); }
+.task-hub-row--active:hover { background: var(--ui-control); }
+.task-hub-discussion { background: var(--ui-surface); }
+
 @media (max-width: 639px) {
   .task-hub-table, .task-hub-table tbody, .task-hub-detail, .task-hub-detail > td {
     display: block;

@@ -327,7 +327,7 @@ export default function TeamManagement() {
             <button
               type="button"
               onClick={exportCsv}
-              aria-label="Export employees as CSV"
+              aria-label="Export CSV for employees"
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50 transition-colors"
             >
               <FaFileArrowDown aria-hidden="true" className="text-xs text-slate-400" />
@@ -669,7 +669,7 @@ export default function TeamManagement() {
                               type="button"
                               onClick={() => createOnboarding(employee)}
                               disabled={busyId === employee.id || !onboardingTemplates.length}
-                              aria-label={`Create onboarding checklist for ${employee.firstName}`}
+                              aria-label={`Onboard ${employee.firstName}`}
                               className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 disabled:opacity-50"
                             >
                               <FaClipboardCheck aria-hidden="true" className="text-[10px]" />

@@ -509,7 +509,7 @@ export default function TaskManagement({ initialTaskId, initialFilters, taskSour
                 const needsNewAssignee = !assignee?.active && (task.archived ? task.newTask || task.active : task.failed);
                 return (
                   <React.Fragment key={task.id}>
-                    <tr role="row" className={`task-hub-row ${task.archived ? 'bg-slate-50/70 opacity-70' : 'hover:bg-slate-50/60 transition-colors'}`}>
+                    <tr role="row" className={`task-hub-row ${task.archived ? 'task-hub-row--archived' : 'task-hub-row--active'}`}>
                       <td role="cell" className="task-hub-select px-4 py-3.5">
                         <input 
                           type="checkbox" 
@@ -672,7 +672,7 @@ export default function TaskManagement({ initialTaskId, initialFilters, taskSour
                     )}
                     {!task.archived && (
                       <tr role="row" className="task-hub-detail">
-                        <td role="cell" colSpan={7} className="px-5 pb-3.5 sm:px-6 bg-white/40">
+                        <td role="cell" colSpan={7} className="task-hub-discussion px-5 pb-3.5 sm:px-6">
                           <div className="max-w-2xl">
                             <TaskComments taskId={task.id} />
                           </div>
